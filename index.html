@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8f5">
+<meta name="description" content="A calm, simple shopping list that works offline.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BuyList">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>BuyList — Shopping, made simple</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--bg:#f7f8f5;--surface:#fff;--surface2:#f1f4ef;--ink:#17231c;--muted:#78847b;--line:#e7ece6;--green:#26784d;--green2:#e7f3e9;--green3:#d5ead9;--orange:#d68a3d;--red:#c85d52;--shadow:0 10px 35px rgba(29,55,37,.055);--radius:20px;color-scheme:light}
+:root[data-theme=dark]{--bg:#111914;--surface:#19231d;--surface2:#202c24;--ink:#edf4ee;--muted:#9aa99e;--line:#2b3a30;--green:#72c78f;--green2:#203b2b;--green3:#2b4b36;--orange:#e4a45e;--red:#ed8176;--shadow:0 10px 35px rgba(0,0,0,.18);color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'DM Sans',system-ui,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #80bd91;outline-offset:2px}.app{max-width:1120px;margin:auto;padding:30px 26px 60px}.header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:var(--green);display:grid;place-items:center;color:white;box-shadow:0 7px 16px #26784d2b}.logo svg{width:25px}.brand h1{font:800 23px/1 'Manrope',sans-serif;letter-spacing:-1px;margin:0}.brand p{margin:5px 0 0;color:var(--muted);font-size:12px}.head-actions{display:flex;gap:9px}.icon-btn{width:42px;height:42px;border:1px solid var(--line);background:var(--surface);border-radius:13px;color:var(--ink);display:grid;place-items:center}.icon-btn svg{width:18px;height:18px}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}.sidebar,.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.sidebar{padding:18px;position:sticky;top:20px}.side-title{display:flex;align-items:center;justify-content:space-between;margin:2px 0 14px;font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:700}.plus{border:0;background:var(--green2);color:var(--green);width:29px;height:29px;border-radius:9px;font-size:20px;line-height:1}.list-nav{display:grid;gap:6px}.list-tab{border:0;background:transparent;color:var(--muted);border-radius:12px;padding:11px 12px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px}.list-tab:hover{background:var(--surface2)}.list-tab.active{background:var(--green2);color:var(--green);font-weight:700}.list-tab .list-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.count{font-size:11px;background:var(--surface2);padding:3px 7px;border-radius:20px}.side-bottom{border-top:1px solid var(--line);margin-top:18px;padding-top:15px}.side-link{width:100%;border:0;background:none;color:var(--muted);padding:9px 4px;text-align:left;font-size:13px}.side-link:hover{color:var(--green)}.main{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:3px 2px 18px}.eyebrow{color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:800;margin:0 0 7px}.welcome h2{font:800 clamp(25px,4vw,34px)/1.15 'Manrope',sans-serif;letter-spacing:-1.3px;margin:0}.welcome p{color:var(--muted);margin:7px 0 0;font-size:13px}.date-label{font-size:12px;color:var(--muted);white-space:nowrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:15px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:16px 17px;box-shadow:var(--shadow)}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:600}.stat-icon{width:28px;height:28px;border-radius:9px;background:var(--green2);color:var(--green);display:grid;place-items:center;font-size:14px}.stat strong{display:block;font:800 23px 'Manrope',sans-serif;letter-spacing:-.8px;margin-top:8px}.stat small{color:var(--muted);font-size:11px}.progress-panel{padding:17px 19px;margin-bottom:15px}.progress-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.progress-head b{font-size:13px}.progress-head span{color:var(--muted);font-size:12px}.track{height:8px;background:var(--surface2);border-radius:20px;overflow:hidden;margin-top:12px}.track i{display:block;height:100%;width:0;background:var(--green);border-radius:20px;transition:width .25s}.budget-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.budget-row label{font-size:12px;color:var(--muted)}.budget-input{width:145px;text-align:right;border:1px solid var(--line);background:var(--surface2);border-radius:9px;padding:7px 9px;color:var(--ink);font-size:12px}.budget-note{font-size:11px;color:var(--muted);margin-top:5px}.panel{padding:19px;margin-bottom:15px}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel-heading h3{font:800 16px 'Manrope',sans-serif;margin:0;letter-spacing:-.3px}.panel-heading p{margin:3px 0 0;color:var(--muted);font-size:11px}.add-grid{display:grid;grid-template-columns:minmax(140px,1.8fr) minmax(80px,.8fr) minmax(100px,1fr) minmax(125px,1fr);gap:9px}.field{width:100%;min-width:0;background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--ink);font-size:13px}.field::placeholder{color:var(--muted)}.add-actions{display:flex;gap:8px;margin-top:9px}.primary{background:var(--green);border:1px solid var(--green);color:#fff;padding:10px 17px;border-radius:11px;font-weight:700;font-size:13px}.primary:hover{filter:brightness(1.06)}.secondary{background:var(--surface);border:1px solid var(--line);color:var(--muted);padding:9px 13px;border-radius:10px;font-size:12px}.secondary:hover{color:var(--green);border-color:var(--green3)}.cancel{display:none}.search-row{display:flex;gap:9px;align-items:center;margin-bottom:13px}.search{flex:1}.filter{max-width:155px}.items-panel{padding:18px 19px}.items-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.items-head h3{font:800 16px 'Manrope',sans-serif;margin:0}.items-head span{font-size:11px;color:var(--muted)}.category{padding-top:15px}.category-title{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:800;padding:0 1px 6px}.item{display:flex;align-items:center;gap:11px;padding:11px 2px;border-bottom:1px solid var(--line);min-width:0}.item:last-child{border-bottom:0}.check{appearance:none;width:20px;height:20px;flex:none;border:1.7px solid #bdc9be;border-radius:7px;background:transparent;display:grid;place-items:center;margin:0}.check:checked{background:var(--green);border-color:var(--green)}.check:checked:after{content:'✓';font-size:13px;color:white;font-weight:800}.item-info{flex:1;min-width:0}.item-name{font-size:13px;font-weight:700;overflow-wrap:anywhere}.item-meta{font-size:11px;color:var(--muted);margin-top:2px}.item.done .item-name{text-decoration:line-through;color:var(--muted);font-weight:500}.item-price{text-align:right;white-space:nowrap;font-size:12px;font-weight:700}.item-price small{display:block;color:var(--muted);font-size:10px;font-weight:400}.actual{width:88px;padding:6px 7px;text-align:right;font-size:11px}.item-actions{display:flex;gap:2px}.tiny-btn{width:30px;height:30px;border:0;background:transparent;color:var(--muted);border-radius:8px;font-size:14px}.tiny-btn:hover{background:var(--surface2);color:var(--green)}.tiny-btn.delete:hover{color:var(--red)}.empty{text-align:center;padding:34px 12px;color:var(--muted)}.empty-mark{font-size:28px;margin-bottom:8px}.empty b{display:block;color:var(--ink);font-size:13px}.empty p{font-size:12px;margin:5px 0 0}.footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 3px;color:var(--muted);font-size:11px}.footer-actions{display:flex;gap:8px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#1d2b22;color:#fff;padding:11px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20;box-shadow:0 8px 24px #0002}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-backdrop{position:fixed;inset:0;background:#101b14a8;display:none;align-items:center;justify-content:center;padding:20px;z-index:30}.modal-backdrop.open{display:flex}.modal{width:min(100%,390px);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 25px 70px #0003}.modal h3{font:800 18px 'Manrope',sans-serif;margin:0 0 6px}.modal p{font-size:12px;color:var(--muted);margin:0 0 16px}.modal input{margin-bottom:10px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.mobile-lists{display:none}.offline{display:none;background:#fff2df;color:#98601e;padding:8px 12px;border-radius:10px;font-size:11px;margin-bottom:12px}.offline.show{display:block}
+@media(max-width:760px){.app{padding:20px 15px 38px}.layout{grid-template-columns:1fr;gap:14px}.sidebar{display:none}.mobile-lists{display:flex;gap:7px;overflow-x:auto;padding:1px 1px 7px;margin-bottom:12px}.mobile-lists .list-tab{flex:none;border:1px solid var(--line);background:var(--surface);padding:9px 12px;font-size:12px}.mobile-lists .list-tab.active{background:var(--green2);border-color:var(--green3)}.mobile-lists .count{display:none}.header{margin-bottom:20px}.welcome{align-items:flex-start}.stats{gap:8px}.stat{padding:13px 12px}.stat strong{font-size:19px}.stat-top{font-size:10px}.stat-icon{width:24px;height:24px}.panel{padding:15px}.add-grid{grid-template-columns:1fr 1fr}.add-grid .name-field{grid-column:1/-1}.add-grid .category-field{grid-column:1/-1}.add-actions .primary{flex:1}.date-label{display:none}.item{gap:8px}.item-actions .tiny-btn{width:27px}.budget-input{width:125px}}
+@media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.search-row{flex-wrap:wrap}.filter{max-width:none;flex:1}.item-price{font-size:11px}.actual{width:72px}.footer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="header">
+ <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 13H6.2L5 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 13l2 2 4-4"/></svg></div><div><h1>BuyList</h1><p>Shopping, made simple.</p></div></div>
+ <div class="head-actions"><button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">◐</button></div>
+</header>
+<div id="offline" class="offline">You're offline — your lists are saved on this device.</div>
+<div class="mobile-lists" id="mobileLists"></div>
+<div class="layout">
+<aside class="sidebar">
+ <div class="side-title"><span>Your lists</span><button class="plus" id="addListBtn" aria-label="Create a list">+</button></div>
+ <nav class="list-nav" id="listNav"></nav>
+ <div class="side-bottom"><button class="side-link" id="renameBtn">✎ &nbsp; Rename current list</button><button class="side-link" id="deleteListBtn">⌫ &nbsp; Delete current list</button><button class="side-link" id="resetBtn">↻ &nbsp; Untick all items</button></div>
+</aside>
+<main class="main">
+ <div class="welcome"><div><p class="eyebrow">YOUR SHOPPING SPACE</p><h2 id="greeting">Let's get it done.</h2><p id="listSubtitle">Everything you need, all in one list.</p></div><span class="date-label" id="today"></span></div>
+ <section class="stats">
+  <div class="stat"><div class="stat-top"><span>Estimated total</span><span class="stat-icon">◷</span></div><strong id="estimated">Rs. 0</strong><small>Planned shopping cost</small></div>
+  <div class="stat"><div class="stat-top"><span>Actual spent</span><span class="stat-icon">↗</span></div><strong id="spent">Rs. 0</strong><small>For items purchased</small></div>
+  <div class="stat"><div class="stat-top"><span>Items left</span><span class="stat-icon">☷</span></div><strong id="remaining">0</strong><small id="doneLabel">0 purchased</small></div>
+ </section>
+ <section class="panel progress-panel">
+  <div class="progress-head"><b>Shopping progress</b><span id="progressText">0% complete</span></div><div class="track"><i id="progressBar"></i></div>
+  <div class="budget-row"><label for="budget">Set a budget <span style="opacity:.7">(optional)</span></label><input class="budget-input" id="budget" type="number" min="0" step="0.01" placeholder="Rs. 0"></div><div class="budget-note" id="budgetNote">Add a budget to keep spending on track.</div>
+ </section>
+ <section class="panel">
+  <div class="panel-heading"><div><h3 id="formTitle">Add to your list</h3><p>Keep it quick. You can edit anything later.</p></div></div>
+  <div class="add-grid">
+   <input class="field name-field" id="itemName" maxlength="70" placeholder="What do you need? e.g. Milk" autocomplete="off">
+   <input class="field" id="itemQty" maxlength="30" placeholder="Quantity (e.g. 2 kg)">
+   <input class="field" id="itemPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Est. price (Rs.)">
+   <select class="field category-field" id="itemCategory"></select>
+  </div>
+  <div class="add-actions"><button class="primary" id="saveItem">＋ Add item</button><button class="secondary cancel" id="cancelEdit">Cancel</button></div>
+ </section>
+ <section class="items-panel panel">
+  <div class="items-head"><h3>Your items</h3><span id="itemCount">0 items</span></div>
+  <div class="search-row"><input class="field search" id="search" type="search" placeholder="⌕  Search this list..." autocomplete="off"><select class="field filter" id="statusFilter" aria-label="Filter items"><option value="all">All items</option><option value="active">To buy</option><option value="done">Purchased</option></select></div>
+  <div id="items"></div>
+ </section>
+ <div class="footer"><span>Private by default · Your data stays on this device</span><div class="footer-actions"><button class="secondary" id="exportBtn">Export backup</button><button class="secondary" id="importBtn">Import</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div>
+</main>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="modal"><div class="modal"><h3 id="modalTitle">Create a list</h3><p id="modalHint">Give your list a name.</p><input class="field" id="modalInput" maxlength="40" placeholder="e.g. Weekly groceries"><div class="modal-actions"><button class="secondary" id="modalCancel">Cancel</button><button class="primary" id="modalSave">Create list</button></div></div></div>
+<script>
+(function(){
+"use strict";
+const KEY="buylist-data-v2",OLD_KEY="buylist",THEME_KEY="buylist-theme";
+const CATEGORIES=["Groceries","Vegetables","Fruits","Dairy","Bakery","Household","Personal care","Electronics","Clothing","Other"];
+const SUGGESTIONS=["Rice","Cooking oil","Milk","Eggs","Bread","Tomatoes","Onions","Potatoes","Sugar","Salt","Tea","Flour","Lentils","Soap","Detergent","Toothpaste","Apples","Bananas"];
+const $=id=>document.getElementById(id);
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-3);
+let state,editingId=null,modalMode="create",toastTimer;
+const money=n=>"Rs. "+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+function validState(data){
+ if(!data||!Array.isArray(data.lists)||!data.lists.length)return false;
+ data.lists=data.lists.filter(l=>l&&typeof l.name==="string"&&Array.isArray(l.items)).map(l=>({id:String(l.id||uid()),name:l.name.slice(0,40)||"My list",budget:Math.max(0,Number(l.budget)||0),items:l.items.filter(i=>i&&typeof i.name==="string").map(i=>({id:String(i.id||uid()),name:i.name.slice(0,70),qty:String(i.qty||"").slice(0,30),price:Math.max(0,Number(i.price)||0),actual:i.actual===""||i.actual==null?null:Math.max(0,Number(i.actual)||0),category:CATEGORIES.includes(i.category)?i.category:"Other",done:!!i.done}))}));
+ if(!data.lists.length)return false;
+ data.current=data.lists.some(l=>l.id===data.current)?data.current:data.lists[0].id;return true;
+}
+function load(){
+ try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(validState(parsed)){state=parsed;return;}}}catch(e){}
+ try{const old=JSON.parse(localStorage.getItem(OLD_KEY));if(old&&Array.isArray(old.lists)){old.lists.forEach(l=>l.items=(l.items||[]).map(i=>({...i,actual:i.act??null,category:i.cat||"Other"})));if(validState(old)){state={lists:old.lists,current:old.cur};persist();return;}}}catch(e){}
+ const first={id:uid(),name:"Weekly groceries",budget:0,items:[]};state={lists:[first],current:first.id};persist();
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));$("offline").classList.toggle("show",!navigator.onLine)}catch(e){notify("Couldn't save. Your browser storage may be full.");}}
+function current(){return state.lists.find(l=>l.id===state.current)||state.lists[0]}
+function notify(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2400)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderLists(){
+ const html=state.lists.map(l=>{const left=l.items.filter(i=>!i.done).length;return '<button class="list-tab '+(l.id===state.current?'active':'')+'" data-list="'+escapeHtml(l.id)+'"><span class="list-name">'+escapeHtml(l.name)+'</span><span class="count">'+left+'</span></button>'}).join("");
+ $("listNav").innerHTML=html;$("mobileLists").innerHTML=html+'<button class="list-tab" id="mobileAdd">＋ New list</button>';
+ $("mobileAdd").onclick=()=>openModal("create");
+}
+function renderStats(){
+ const l=current(),total=l.items.reduce((s,i)=>s+i.price,0),spent=l.items.filter(i=>i.done).reduce((s,i)=>s+(i.actual??i.price),0),done=l.items.filter(i=>i.done).length,left=l.items.length-done,pct=l.items.length?Math.round(done/l.items.length*100):0,budget=l.budget||0;
+ $("estimated").textContent=money(total);$("spent").textContent=money(spent);$("remaining").textContent=left;$("doneLabel").textContent=done+" purchased";$("progressText").textContent=pct+"% complete";$("progressBar").style.width=pct+"%";$("budget").value=budget||"";$("budgetNote").textContent=budget?(spent>budget?"Over budget by "+money(spent-budget):money(budget-spent)+" remaining"):"Add a budget to keep spending on track.";$("budgetNote").style.color=budget&&spent>budget?"var(--red)":"var(--muted)";
+ $("greeting").textContent=l.name;$("listSubtitle").textContent=l.items.length?left+" item"+(left===1?"":"s")+" left to pick up.":"Everything you need, all in one list.";
+ $("today").textContent=new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric"}).format(new Date());
+}
+function renderItems(){
+ const l=current(),q=$("search").value.trim().toLowerCase(),filter=$("statusFilter").value;
+ let items=l.items.filter(i=>(!q||(i.name+" "+i.qty+" "+i.category).toLowerCase().includes(q))&&(filter==="all"||(filter==="active"&&!i.done)||(filter==="done"&&i.done)));
+ $("itemCount").textContent=items.length+" item"+(items.length===1?"":"s");
+ if(!items.length){$("items").innerHTML='<div class="empty"><div class="empty-mark">'+(q?'⌕':'🛍️')+'</div><b>'+(q?'No matching items':'Your list is ready for a fresh start')+'</b><p>'+(q?'Try a different search or filter.':'Add something above and it will show up here.')+'</p></div>';return;}
+ $("items").innerHTML=CATEGORIES.map(cat=>{const group=items.filter(i=>i.category===cat);if(!group.length)return"";return '<div class="category"><div class="category-title">'+escapeHtml(cat)+'</div>'+group.map(i=>'<div class="item '+(i.done?'done':'')+'"><input class="check" type="checkbox" data-check="'+escapeHtml(i.id)+'" '+(i.done?'checked':'')+' aria-label="Mark '+escapeHtml(i.name)+' as purchased"><div class="item-info"><div class="item-name">'+escapeHtml(i.name)+'</div><div class="item-meta">'+(i.qty?escapeHtml(i.qty)+' · ':'')+escapeHtml(i.category)+'</div></div><div class="item-price"><small>Estimate</small>'+(i.price?money(i.price):'—')+'</div>'+(i.done?'<div class="item-price"><small>Actual paid</small><input class="field actual" type="number" min="0" step="0.01" placeholder="Rs." data-actual="'+escapeHtml(i.id)+'" value="'+(i.actual??"")+'"></div>':'')+'<div class="item-actions"><button class="tiny-btn" data-edit="'+escapeHtml(i.id)+'" aria-label="Edit '+escapeHtml(i.name)+'" title="Edit">✎</button><button class="tiny-btn delete" data-delete="'+escapeHtml(i.id)+'" aria-label="Delete '+escapeHtml(i.name)+'" title="Delete">×</button></div></div>').join("")+'</div>'}).join("");
+}
+function render(){renderLists();renderStats();renderItems();$("offline").classList.toggle("show",!navigator.onLine)}
+function resetForm(){editingId=null;$("itemName").value="";$("itemQty").value="";$("itemPrice").value="";$("itemCategory").value="Groceries";$("formTitle").textContent="Add to your list";$("saveItem").textContent="＋ Add item";$("cancelEdit").style.display="none"}
+function saveItem(){
+ const name=$("itemName").value.trim();if(!name){$("itemName").focus();notify("Add an item name first.");return;}
+ const data={name,qty:$("itemQty").value.trim(),price:Math.max(0,Number($("itemPrice").value)||0),category:$("itemCategory").value};
+ if(editingId){const item=current().items.find(i=>i.id===editingId);if(item)Object.assign(item,data);notify("Item updated.");}else{current().items.push({id:uid(),...data,done:false,actual:null});notify("Added to your list.");}
+ persist();resetForm();render();$("itemName").focus();
+}
+function openModal(mode){modalMode=mode;$("modalTitle").textContent=mode==="create"?"Create a list":"Rename this list";$("modalHint").textContent=mode==="create"?"Start a new shopping list.":"Choose a new name for this list.";$("modalInput").value=mode==="rename"?current().name:"";$("modalSave").textContent=mode==="create"?"Create list":"Save name";$("modal").classList.add("open");setTimeout(()=>$("modalInput").focus(),50)}
+function closeModal(){$("modal").classList.remove("open")}
+function saveModal(){const name=$("modalInput").value.trim();if(!name){$("modalInput").focus();return;}if(modalMode==="create"){const l={id:uid(),name,budget:0,items:[]};state.lists.push(l);state.current=l.id;notify("New list created.");}else{current().name=name;notify("List renamed.");}closeModal();persist();resetForm();render()}
+function deleteCurrent(){if(state.lists.length===1){notify("Keep at least one list.");return;}if(!confirm('Delete "'+current().name+'" and all its items?'))return;state.lists=state.lists.filter(l=>l.id!==state.current);state.current=state.lists[0].id;persist();resetForm();render();notify("List deleted.")}
+function exportBackup(){try{const blob=new Blob([JSON.stringify({app:"BuyList",version:2,exportedAt:new Date().toISOString(),lists:state.lists,current:state.current},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="buylist-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify("Backup exported.");}catch(e){notify("Couldn't export backup.");}}
+function importBackup(file){const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!validState(data))throw new Error("invalid");state={lists:data.lists,current:data.current};persist();resetForm();render();notify("Backup restored.");}catch(e){notify("That file isn't a valid BuyList backup.");}};reader.readAsText(file);}
+function applyTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem(THEME_KEY,theme);$("themeBtn").textContent=theme==="dark"?"☼":"◐"}
+$("itemCategory").innerHTML=CATEGORIES.map(c=>'<option>'+c+'</option>').join("");
+$("itemName").setAttribute("list","suggestions");const dl=document.createElement("datalist");dl.id="suggestions";dl.innerHTML=SUGGESTIONS.map(s=>'<option value="'+s+'">').join("");document.body.appendChild(dl);
+$("saveItem").onclick=saveItem;$("cancelEdit").onclick=resetForm;
+["itemName","itemQty","itemPrice"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")saveItem()}));
+$("itemCategory").addEventListener("keydown",e=>{if(e.key==="Enter")saveItem()});
+$("itemName").addEventListener("input",()=>{});
+$("listNav").addEventListener("click",e=>{const b=e.target.closest("[data-list]");if(!b)return;state.current=b.dataset.list;resetForm();render()});
+$("mobileLists").addEventListener("click",e=>{const b=e.target.closest("[data-list]");if(!b)return;state.current=b.dataset.list;resetForm();render()});
+$("items").addEventListener("change",e=>{const check=e.target.closest("[data-check]");if(check){const i=current().items.find(x=>x.id===check.dataset.check);if(i){i.done=check.checked;if(!i.done)i.actual=null;persist();render();}return;}const actual=e.target.closest("[data-actual]");if(actual){const i=current().items.find(x=>x.id===actual.dataset.actual);if(i){i.actual=actual.value===""?null:Math.max(0,Number(actual.value)||0);persist();render();}}});
+$("items").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){const i=current().items.find(x=>x.id===edit.dataset.edit);if(!i)return;editingId=i.id;$("itemName").value=i.name;$("itemQty").value=i.qty;$("itemPrice").value=i.price||"";$("itemCategory").value=i.category;$("formTitle").textContent="Edit item";$("saveItem").textContent="Save changes";$("cancelEdit").style.display="inline-block";$("itemName").focus();window.scrollTo({top:0,behavior:"smooth"});}if(del){const i=current().items.find(x=>x.id===del.dataset.delete);if(i&&confirm('Remove "'+i.name+'"?')){current().items=current().items.filter(x=>x.id!==i.id);if(editingId===i.id)resetForm();persist();render();notify("Item removed.");}}});
+$("search").addEventListener("input",renderItems);$("statusFilter").addEventListener("change",renderItems);
+$("budget").addEventListener("change",()=>{current().budget=Math.max(0,Number($("budget").value)||0);persist();renderStats()});
+$("addListBtn").onclick=()=>openModal("create");$("renameBtn").onclick=()=>openModal("rename");$("deleteListBtn").onclick=deleteCurrent;
+$("resetBtn").onclick=()=>{if(!confirm("Untick every item in this list?"))return;current().items.forEach(i=>{i.done=false;i.actual=null});persist();render();notify("All items unticked.");};
+$("modalCancel").onclick=closeModal;$("modalSave").onclick=saveModal;$("modalInput").addEventListener("keydown",e=>{if(e.key==="Enter")saveModal();if(e.key==="Escape")closeModal()});$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});
+$("exportBtn").onclick=exportBackup;$("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=""};
+$("themeBtn").onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+load();const savedTheme=localStorage.getItem(THEME_KEY);if(savedTheme)applyTheme(savedTheme);else if(matchMedia("(prefers-color-scheme: dark)").matches)applyTheme("dark");render();
+window.addEventListener("online",()=>{$("offline").classList.remove("show")});window.addEventListener("offline",()=>$("offline").classList.add("show"));
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+})();
+</script>
+</body>
+</html>
