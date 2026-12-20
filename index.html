@@ -37,12 +37,7 @@
 .quick-add-row{display:flex;gap:9px;align-items:stretch}
 .quick-add-row .name-field{flex:1;min-width:0;background:var(--surface);font-size:15px;padding:14px 15px}
 .quick-add-row .primary{min-width:104px;font-size:14px}
-.add-details{margin-top:10px}
-.add-details summary{cursor:pointer;list-style:none;color:var(--muted);font-size:12px;padding:7px 2px;user-select:none}
-.add-details summary::-webkit-details-marker{display:none}
-.add-details summary:hover{color:var(--green)}
-.add-details[open] summary{margin-bottom:9px;color:var(--green)}
-.add-details .add-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.add-details{margin-top:10px}.add-details .add-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .add-actions{margin-top:6px}
 .items-panel{padding-top:16px}
 .item{padding:9px 2px}
@@ -84,14 +79,13 @@
    <input class="field name-field" id="itemName" maxlength="70" placeholder="Add a product… e.g. Milk" autocomplete="off" aria-label="Product name">
    <button class="primary" id="saveItem" type="button">＋ Add</button>
   </div>
-  <details class="add-details" id="addDetails">
-   <summary>＋ Add quantity, price or category</summary>
+  <div class="add-details" id="addDetails">
    <div class="add-grid">
-    <input class="field" id="itemQty" maxlength="30" placeholder="Quantity (e.g. 2 kg)">
-    <input class="field" id="itemPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Est. price (Rs.)">
-    <select class="field category-field" id="itemCategory"></select>
+    <input class="field" id="itemQty" maxlength="30" placeholder="Quantity (e.g. 2 kg)" aria-label="Quantity">
+    <input class="field" id="itemPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Est. price (Rs.)" aria-label="Estimated price">
+    <select class="field category-field" id="itemCategory" aria-label="Category"></select>
    </div>
-  </details>
+  </div>
   <div class="add-actions"><button class="secondary cancel" id="cancelEdit">Cancel editing</button></div>
  </section>
  <section class="items-panel panel">
@@ -99,7 +93,7 @@
   <div class="search-row"><input class="field search" id="search" type="search" placeholder="⌕  Search this list..." autocomplete="off"><select class="field filter" id="statusFilter" aria-label="Filter items"><option value="all">All items</option><option value="active">To buy</option><option value="done">Purchased</option></select></div>
   <div id="items"></div>
  </section>
- <div class="footer"><span>Private by default · Your lists stay on this device</span></div>
+ <div class="footer"><span>Private by default · Your lists stay on this device</span><span>Developed by <a href="https://timilsinadipesh.com.np/" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:700;text-decoration:none">Dipesh Timilsina</a></span></div>
 </main>
 </div>
 </div>
@@ -290,7 +284,7 @@ $("itemName").addEventListener("input",()=>{});
 $("listNav").addEventListener("click",e=>{const b=e.target.closest("[data-list]");if(!b)return;state.current=b.dataset.list;resetForm();render()});
 $("mobileLists").addEventListener("click",e=>{const b=e.target.closest("[data-list]");if(!b)return;state.current=b.dataset.list;resetForm();render()});
 $("items").addEventListener("change",e=>{const check=e.target.closest("[data-check]");if(check){const i=current().items.find(x=>x.id===check.dataset.check);if(i){if(i.done&&!check.checked){if(!confirm('Mark "'+i.name+'" as not purchased?')){check.checked=true;return;}}i.done=check.checked;if(!i.done)i.actual=null;persist();render();}return;}const actual=e.target.closest("[data-actual]");if(actual){const i=current().items.find(x=>x.id===actual.dataset.actual);if(i){i.actual=actual.value===""?null:Math.max(0,Number(actual.value)||0);persist();render();}}});
-$("items").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){const i=current().items.find(x=>x.id===edit.dataset.edit);if(!i)return;editingId=i.id;$("itemName").value=i.name;$("itemQty").value=i.qty;$("itemPrice").value=i.price||"";$("itemCategory").value=i.category;$("addDetails").open=true;$("formTitle").textContent="Edit item";$("saveItem").textContent="Save";$("cancelEdit").style.display="inline-block";$("itemName").focus();window.scrollTo({top:0,behavior:"smooth"});}if(del){const i=current().items.find(x=>x.id===del.dataset.delete);if(i&&confirm('Remove "'+i.name+'"?')){current().items=current().items.filter(x=>x.id!==i.id);if(editingId===i.id)resetForm();persist();render();notify("Item removed.");}}});
+$("items").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){const i=current().items.find(x=>x.id===edit.dataset.edit);if(!i)return;editingId=i.id;$("itemName").value=i.name;$("itemQty").value=i.qty;$("itemPrice").value=i.price||"";$("itemCategory").value=i.category;$("formTitle").textContent="Edit item";$("saveItem").textContent="Save";$("cancelEdit").style.display="inline-block";$("itemName").focus();window.scrollTo({top:0,behavior:"smooth"});}if(del){const i=current().items.find(x=>x.id===del.dataset.delete);if(i&&confirm('Remove "'+i.name+'"?')){current().items=current().items.filter(x=>x.id!==i.id);if(editingId===i.id)resetForm();persist();render();notify("Item removed.");}}});
 $("search").addEventListener("input",renderItems);$("statusFilter").addEventListener("change",renderItems);
 $("budget").addEventListener("change",()=>{current().budget=Math.max(0,Number($("budget").value)||0);persist();renderStats()});
 $("addListBtn").onclick=()=>openModal("create");$("renameBtn").onclick=()=>openModal("rename");$("deleteListBtn").onclick=deleteCurrent;
