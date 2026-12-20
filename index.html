@@ -49,7 +49,7 @@
  <div class="side-bottom"><button class="side-link" id="renameBtn">✎ &nbsp; Rename current list</button><button class="side-link" id="deleteListBtn">⌫ &nbsp; Delete current list</button><button class="side-link" id="resetBtn">↻ &nbsp; Untick all items</button></div>
 </aside>
 <main class="main">
- <div class="welcome"><div><p class="eyebrow">YOUR SHOPPING SPACE</p><h2 id="greeting">Let's get it done.</h2><p id="listSubtitle">Everything you need, all in one list.</p></div><div class="welcome-tools"><button class="secondary" id="shareBtn" type="button">↗ Share list</button><span class="date-label" id="today"></span></div></div>
+ <div class="welcome"><div><p class="eyebrow">YOUR SHOPPING SPACE</p><h2 id="greeting">Let's get it done.</h2><p id="listSubtitle">Everything you need, all in one list.</p></div><div class="welcome-tools"><button class="secondary" id="pdfBtn" type="button">▤ Share as PDF</button><button class="secondary" id="shareBtn" type="button">↗ Share list</button><span class="date-label" id="today"></span></div></div>
  <section class="stats">
   <div class="stat"><div class="stat-top"><span>Estimated total</span><span class="stat-icon">◷</span></div><strong id="estimated">Rs. 0</strong><small>Planned shopping cost</small></div>
   <div class="stat"><div class="stat-top"><span>Actual spent</span><span class="stat-icon">↗</span></div><strong id="spent">Rs. 0</strong><small>For items purchased</small></div>
@@ -150,6 +150,20 @@ async function openShare(){
  }catch(e){notify("Couldn't create a share link. Try a shorter list.");}
  finally{$("shareBtn").disabled=false;}
 }
+function shareAsPdf(){
+ const list=current();
+ if(!list.items.length){notify("Add at least one item before creating a PDF.");return;}
+ const printWindow=window.open("","_blank");
+ if(!printWindow){notify("Allow pop-ups to create your PDF.");return;}
+ const estimated=list.items.reduce((sum,item)=>sum+(Number(item.price)||0),0);
+ const spent=list.items.filter(item=>item.done).reduce((sum,item)=>sum+(item.actual==null?(Number(item.price)||0):Number(item.actual)),0);
+ const rows=list.items.map((item,index)=>'<tr><td class="number">'+(index+1)+'</td><td><strong>'+escapeHtml(item.name)+'</strong></td><td>'+escapeHtml(item.qty||"—")+'</td><td>'+escapeHtml(item.category||"Other")+'</td><td class="amount">'+money(item.price)+'</td><td><span class="status '+(item.done?'done':'pending')+'">'+(item.done?'✓ Purchased':'○ To buy')+'</span></td></tr>').join("");
+ const date=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+ const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(list.name)+' — BuyList</title><style>'+
+ '*{box-sizing:border-box}body{margin:0;padding:34px;color:#202923;background:#fff;font:13px/1.5 Arial,Helvetica,sans-serif}.sheet{max-width:1000px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:2px solid #26784d;padding-bottom:18px;margin-bottom:22px}.brand{font-size:12px;font-weight:700;letter-spacing:2px;color:#26784d;text-transform:uppercase}.date{font-size:11px;color:#68756c;text-align:right}.title{font-size:27px;line-height:1.2;margin:7px 0 4px;font-weight:700;overflow-wrap:anywhere}.subtitle{font-size:12px;color:#68756c;margin:0}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px}.metric{border:1px solid #dfe7e0;border-radius:8px;padding:12px 14px}.metric span{display:block;color:#68756c;font-size:10px;text-transform:uppercase;letter-spacing:.7px}.metric strong{display:block;font-size:17px;margin-top:4px}.table-title{font-size:15px;margin:0 0 10px}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}thead{display:table-header-group}th{background:#edf4ee;color:#294a35;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.5px;padding:11px 9px;border-bottom:1px solid #d8e3da}td{padding:11px 9px;border-bottom:1px solid #e6ebe7;vertical-align:top;overflow-wrap:anywhere}tbody tr{break-inside:avoid;page-break-inside:avoid}th:nth-child(1),td:nth-child(1){width:5%;text-align:center}th:nth-child(2),td:nth-child(2){width:28%}th:nth-child(3),td:nth-child(3){width:14%}th:nth-child(4),td:nth-child(4){width:17%}th:nth-child(5),td:nth-child(5){width:16%}th:nth-child(6),td:nth-child(6){width:20%}.amount{text-align:right;white-space:nowrap}.status{font-size:10px;font-weight:700;white-space:nowrap}.done{color:#26784d}.pending{color:#8a6b37}.foot{margin-top:24px;padding-top:12px;border-top:1px solid #dfe7e0;color:#68756c;font-size:10px;display:flex;justify-content:space-between;gap:12px}.print-note{margin-top:12px;color:#68756c;font-size:10px}@page{size:A4;margin:14mm}@media print{body{padding:0}.sheet{max-width:none}.top,.summary{break-inside:avoid}.metric{border-radius:5px}}@media(max-width:600px){body{padding:18px}.title{font-size:22px}.summary{gap:6px}.metric{padding:9px}.metric strong{font-size:14px}table{font-size:10px}th,td{padding:8px 5px}}'+
+ '</style></head><body><main class="sheet"><header class="top"><div><div class="brand">BuyList · Shopping list</div><h1 class="title">'+escapeHtml(list.name)+'</h1><p class="subtitle">'+list.items.length+' item'+(list.items.length===1?'':'s')+' · Your shopping checklist</p></div><div class="date">Created on<br><strong>'+date+'</strong></div></header><section class="summary"><div class="metric"><span>Estimated total</span><strong>'+money(estimated)+'</strong></div><div class="metric"><span>Actual spent</span><strong>'+money(spent)+'</strong></div><div class="metric"><span>Budget</span><strong>'+(list.budget>0?money(list.budget):'Not set')+'</strong></div></section><h2 class="table-title">Shopping items</h2><table><thead><tr><th>#</th><th>Item</th><th>Quantity</th><th>Category</th><th>Est. price</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table><footer class="foot"><span>Made with BuyList · Shopping, made simple.</span><span>'+list.items.filter(item=>item.done).length+' of '+list.items.length+' purchased</span></footer><p class="print-note">Choose “Save as PDF” in the print dialog to save or share this list.</p></main><script>window.addEventListener("load",function(){setTimeout(function(){window.focus();window.print()},300)});<\/script></body></html>';
+ printWindow.document.open();printWindow.document.write(html);printWindow.document.close();
+}
 async function copyShareLink(){
  const value=$("shareLink").value;if(!value)return;
  try{await navigator.clipboard.writeText(value);notify("Share link copied.");}
@@ -198,6 +212,7 @@ $("addListBtn").onclick=()=>openModal("create");$("renameBtn").onclick=()=>openM
 $("resetBtn").onclick=()=>{if(!confirm("Untick every item in this list?"))return;current().items.forEach(i=>{i.done=false;i.actual=null});persist();render();notify("All items unticked.");};
 $("modalCancel").onclick=closeModal;$("modalSave").onclick=saveModal;$("modalInput").addEventListener("keydown",e=>{if(e.key==="Enter")saveModal();if(e.key==="Escape")closeModal()});$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});
 
+$("pdfBtn").onclick=shareAsPdf;
 $("shareBtn").onclick=openShare;
 $("copyShareLink").onclick=copyShareLink;
 $("nativeShareLink").onclick=shareLinkNative;
